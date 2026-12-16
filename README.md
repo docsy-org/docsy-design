@@ -6,16 +6,50 @@ as shadcn/ui (Base UI flavour) and are restyled for the Docsy brand: purple
 primary, soft purple-tinted neutrals, semantic success / warning / info
 colours, and quiet shadows.
 
-## Use it
+## Install
 
-It is a workspace package (see the root `package.json`). Components ship as
-TypeScript source; Next.js compiles them.
+The package ships TypeScript source (no build step), installed straight from
+GitHub at a version tag:
+
+```json
+{
+  "dependencies": {
+    "@docsy/design": "github:docsy-org/docsy-design#v0.1.0"
+  }
+}
+```
+
+The app must also have these installed (peer dependencies): `react`,
+`react-dom`, `@base-ui/react`, `lucide-react`, `next-themes`, `sonner`,
+`cmdk`, `input-otp` and `tailwindcss` v4.
+
+### Next.js
+
+The components are `.tsx`, so Next.js has to compile them, and Tailwind has to
+run on CSS:
+
+```ts
+// next.config.ts
+const nextConfig: NextConfig = {
+  transpilePackages: ["@docsy/design"],
+  turbopack: {
+    rules: {
+      "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },
+    },
+  },
+};
+```
 
 ```css
 /* the app's global stylesheet */
 @import "tailwindcss";
 @import "@docsy/design/styles.css";
 ```
+
+The stylesheet tells Tailwind to read the components' class names
+(`@source`), so nothing else is needed.
+
+## Use it
 
 ```tsx
 import { Button } from "@docsy/design/button";
@@ -26,6 +60,19 @@ import { brand } from "@docsy/design/tokens"; // hex values for OG images, manif
 
 Wrap the app in `ThemeProvider` from `@docsy/design/theme`. It defaults to
 light; people can pick dark or system with `ThemeToggle` or `ThemePicker`.
+
+## Release a version
+
+1. Change the components, then run `bun run typecheck`.
+2. Bump `version` in `package.json` (0.1.0 → 0.1.1 for fixes, 0.2.0 for new
+   components or breaking changes while below 1.0).
+3. Commit, tag and push: `git tag v0.1.1 && git push origin master v0.1.1`.
+4. In each app, change the tag in its dependency (`#v0.1.1`) and run
+   `bun install`.
+
+While working on both at once, an app can point at a local checkout instead:
+`"@docsy/design": "../docsy-design"` (run `bun install` again after adding
+files).
 
 ## Tokens
 

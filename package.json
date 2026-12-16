@@ -3,7 +3,29 @@
   "version": "0.1.0",
   "private": true,
   "description": "Docsy's design system: brand tokens, light and dark themes, and the UI components every Docsy app uses.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/docsy-org/docsy-design.git"
+  },
+  "homepage": "https://github.com/docsy-org/docsy-design#readme",
+  "bugs": {
+    "url": "https://github.com/docsy-org/docsy-design/issues"
+  },
+  "keywords": [
+    "docsy",
+    "design-system",
+    "react",
+    "tailwindcss",
+    "base-ui",
+    "shadcn"
+  ],
   "type": "module",
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
   "sideEffects": [
     "**/*.css"
   ],
